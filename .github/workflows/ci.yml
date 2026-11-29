@@ -27,6 +27,11 @@ jobs:
 
       - uses: pnpm/action-setup@v4
         if: steps.detect.outputs.present == 'true'
+        with:
+          version: 10
+
+      - uses: pnpm/action-setup@v4
+        if: steps.detect.outputs.present == 'true'
 
       - uses: actions/setup-node@v4
         if: steps.detect.outputs.present == 'true'
@@ -40,12 +45,12 @@ jobs:
 
       - name: Lint
         if: steps.detect.outputs.present == 'true'
-        run: pnpm -r --if-present run lint
+        run: pnpm run --if-present run lint
 
       - name: Testy
         if: steps.detect.outputs.present == 'true'
-        run: pnpm -r --if-present run test
+        run: pnpm run --if-present run test
 
       - name: Build
         if: steps.detect.outputs.present == 'true'
-        run: pnpm -r --if-present run build
+        run: pnpm run --if-present build
