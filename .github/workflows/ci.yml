@@ -30,9 +30,6 @@ jobs:
         with:
           version: 10
 
-      - uses: pnpm/action-setup@v4
-        if: steps.detect.outputs.present == 'true'
-
       - uses: actions/setup-node@v4
         if: steps.detect.outputs.present == 'true'
         with:
