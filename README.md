@@ -22,6 +22,7 @@ System do zarządzania parkingiem uczelni: rejestracja pojazdów i uprawnienia d
 | [docs/architektura.md](docs/architektura.md) | Diagram kontenerów C4 (mikroserwisy) |
 | [docs/stos-technologiczny.md](docs/stos-technologiczny.md) | Stos technologiczny z uzasadnieniem |
 | [docs/wzorzec-projektowy.md](docs/wzorzec-projektowy.md) | Wzorzec Chain of Responsibility w autoryzacji wjazdu, diagram klas UML, implementacja i demo |
+| [docs/wzorzec-projektowy.md](docs/wzorzec-projektowy.md) | Wzorzec projektowy Chain of Responsibility: uzasadnienie wyboru, diagram klas, konsekwencje |
 
 
 ## Zasady pracy
