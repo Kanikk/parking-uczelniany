@@ -21,6 +21,7 @@ System do zarządzania parkingiem uczelni: rejestracja pojazdów i uprawnienia d
 | [docs/przypadki-uzycia.md](docs/przypadki-uzycia.md) | Diagram przypadków użycia i opis najważniejszych przypadków |
 | [docs/architektura.md](docs/architektura.md) | Diagram kontenerów C4 (mikroserwisy) |
 | [docs/stos-technologiczny.md](docs/stos-technologiczny.md) | Stos technologiczny z uzasadnieniem |
+| [docs/wzorzec-projektowy.md](docs/wzorzec-projektowy.md) | Wzorzec Chain of Responsibility w autoryzacji wjazdu, diagram klas UML, implementacja i demo |
 
 
 ## Zasady pracy
