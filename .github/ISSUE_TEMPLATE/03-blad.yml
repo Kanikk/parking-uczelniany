@@ -1,0 +1,43 @@
+name: Błąd
+description: Zachowanie systemu niezgodne z wymaganiami
+title: "Błąd: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: obszar
+    attributes:
+      label: Obszar
+      multiple: true
+      options:
+        - Dokumentacja projektu (docs/)
+        - Aplikacja webowa
+        - API Gateway
+        - user-service
+        - parking-service
+        - gate-service
+        - CI / narzędzia
+        - Organizacja pracy
+    validations:
+      required: true
+  - type: textarea
+    id: opis
+    attributes:
+      label: Opis
+      description: Co się dzieje (z odwołaniem do US / UC, jeśli się da).
+    validations:
+      required: true
+  - type: textarea
+    id: kroki
+    attributes:
+      label: Kroki do odtworzenia
+      placeholder: |
+        1. 
+        2. 
+    validations:
+      required: true
+  - type: textarea
+    id: oczekiwane
+    attributes:
+      label: Oczekiwane zachowanie
+    validations:
+      required: true

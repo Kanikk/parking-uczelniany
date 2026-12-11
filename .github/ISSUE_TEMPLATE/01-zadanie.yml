@@ -1,0 +1,58 @@
+name: Zadanie
+description: Zadanie do wykonania (kod, testy, dokumentacja, konfiguracja). Etap ustaw w polu Milestone.
+body:
+  - type: textarea
+    id: cel
+    attributes:
+      label: Cel
+      description: Co ma powstać i po co. 1-3 zdania.
+    validations:
+      required: true
+  - type: dropdown
+    id: obszar
+    attributes:
+      label: Obszar
+      multiple: true
+      options:
+        - Dokumentacja projektu (docs/)
+        - Aplikacja webowa
+        - API Gateway
+        - user-service
+        - parking-service
+        - gate-service
+        - CI / narzędzia
+        - Organizacja pracy
+    validations:
+      required: true
+  - type: textarea
+    id: zakres
+    attributes:
+      label: Zakres
+      description: Pliki, klasy, przypadki testowe albo kroki do wykonania.
+      placeholder: |
+        - plik / klasa ...
+        - przypadki testowe ...
+    validations:
+      required: true
+  - type: textarea
+    id: kryteria
+    attributes:
+      label: Kryteria akceptacji
+      description: Lista warunków, które muszą być spełnione, żeby zamknąć zadanie.
+      value: |
+        - [ ] 
+        - [ ] Testy przechodzą lokalnie i w CI (jeśli zadanie zmienia kod)
+    validations:
+      required: true
+  - type: input
+    id: wymagania
+    attributes:
+      label: Powiązane wymagania
+      description: User stories, przypadki użycia, wymagania pozafunkcjonalne albo punkty z polecenia etapu.
+      placeholder: "np. US-05, UC-06, NFR-14"
+  - type: textarea
+    id: zaleznosci
+    attributes:
+      label: Zależności
+      description: Zadania, które muszą być wykonane wcześniej (np. "Zablokowane przez #12").
+      placeholder: Brak
