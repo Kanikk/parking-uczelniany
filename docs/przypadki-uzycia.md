@@ -62,9 +62,9 @@ Uwagi do diagramu:
   1. System nie podnosi szlabanu.
   2. Urządzenie wjazdowe wyświetla "Brak wolnych miejsc".
   3. System zapisuje zdarzenie odmowy z przyczyną "brak miejsc". Przypadek kończy się niepowodzeniem.
-- **3a. Pojazd ma już otwartą sesję postoju** (np. poprzedni wyjazd nie został odnotowany)
-  1. System zamyka starą sesję z oznaczeniem "do wyjaśnienia".
-  2. Scenariusz wraca do kroku 4.
+- **3a. Pojazd ma już otwartą sesję postoju** (np. poprzedni wyjazd nie został odnotowany; ten sam numer nie może mieć dwóch otwartych sesji - US-05)
+  1. System nie podnosi szlabanu i wysyła zgłoszenie do panelu ochrony z przyczyną "pojazd jest już na parkingu".
+  2. Uruchamiany jest przypadek UC-08 "Obsłuż wjazd ręcznie": ochrona wyjaśnia sytuację i może zamknąć starą sesję oraz wpuścić pojazd.
 
 **Sytuacje wyjątkowe**
 
