@@ -10,31 +10,48 @@ import type {
   ZoneOccupancy,
 } from '../../domain/ports';
 
-/* Implementacje portów w pamięci*/
+/*
+ * Implementacje portów w pamięci. Służą do testów i demo: zachowują się jak
+ * prawdziwe repozytoria, ale trzymają dane w tablicach, więc nie wymagają bazy danych.
+ */
 
+/** Repozytorium uprawnień trzymane w pamięci. */
 export class InMemoryPermitRepository implements PermitRepository {
+  /**
+   * @param permits - początkowa lista uprawnień
+   */
   constructor(private readonly permits: Permit[] = []) {}
 
+  /** Zwraca uprawnienia z listy, których numer rejestracyjny jest równy podanemu. */
   async findByPlate(plate: string): Promise<Permit[]> {
     return this.permits.filter((p) => p.plate === plate);
   }
 }
 
+/** Repozytorium przepustek gości trzymane w pamięci. */
 export class InMemoryGuestPassRepository implements GuestPassRepository {
+  /**
+   * @param passes - początkowa lista przepustek
+   */
   constructor(private readonly passes: GuestPass[] = []) {}
 
+  /** Zwraca przepustki z listy, których numer rejestracyjny jest równy podanemu. */
   async findByPlate(plate: string): Promise<GuestPass[]> {
     return this.passes.filter((p) => p.plate === plate);
   }
 }
 
+/** Repozytorium sesji postoju trzymane w pamięci. */
 export class InMemorySessionRepository implements SessionRepository {
+  /** Wszystkie zapisane sesje; publiczne, żeby testy mogły sprawdzić stan. */
   readonly sessions: ParkingSession[] = [];
 
+  /** Szuka w liście sesji pojazdu bez ustawionego czasu wyjazdu. */
   async findOpenByPlate(plate: string): Promise<ParkingSession | null> {
     return this.sessions.find((s) => s.plate === plate && !s.exitedAt) ?? null;
   }
 
+  /** Nadaje sesji losowy identyfikator (UUID) i dopisuje ją do listy. */
   async open(data: NewSession): Promise<ParkingSession> {
     const session: ParkingSession = { id: randomUUID(), ...data };
     this.sessions.push(session);
@@ -42,17 +59,23 @@ export class InMemorySessionRepository implements SessionRepository {
   }
 }
 
+/** Licznik wolnych miejsc trzymany w pamięci. */
 export class InMemoryZoneOccupancy implements ZoneOccupancy {
   private readonly free: Map<string, number>;
 
+  /**
+   * @param freeSpotsByZone - początkowa liczba wolnych miejsc w każdej strefie, np. `{ A: 2, B: 0 }`
+   */
   constructor(freeSpotsByZone: Record<string, number>) {
     this.free = new Map(Object.entries(freeSpotsByZone));
   }
 
+  /** Odczytuje licznik strefy; dla nieznanej strefy zwraca 0. */
   async getFreeSpots(zoneId: string): Promise<number> {
     return this.free.get(zoneId) ?? 0;
   }
 
+  /** Zmniejsza licznik strefy o 1, jeśli jest większy od 0. */
   async tryOccupy(zoneId: string): Promise<boolean> {
     const free = this.free.get(zoneId) ?? 0;
     if (free <= 0) {
@@ -63,9 +86,12 @@ export class InMemoryZoneOccupancy implements ZoneOccupancy {
   }
 }
 
+/** Publikator zdarzeń, który zapamiętuje zdarzenia zamiast je wysyłać. */
 export class InMemoryEventPublisher implements EventPublisher {
+  /** Opublikowane zdarzenia w kolejności publikacji. */
   readonly published: VehicleEnteredEvent[] = [];
 
+  /** Dopisuje zdarzenie do listy `published`. */
   async publish(event: VehicleEnteredEvent): Promise<void> {
     this.published.push(event);
   }
