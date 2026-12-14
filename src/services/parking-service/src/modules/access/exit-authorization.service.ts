@@ -1,4 +1,4 @@
-import { ExitRefusalReason, type ExitDecision } from './domain/exit-decision';
+import { ExitDecision, ExitRefusalReason } from './domain/exit-decision';
 import type { ExitRequest } from './domain/exit-request';
 import { isValidPlate } from './domain/plate';
 import type { EventPublisher, SessionRepository, ZoneOccupancy } from './domain/ports';
@@ -13,11 +13,11 @@ export class ExitAuthorizationService {
   async authorizeExit(request: ExitRequest): Promise<ExitDecision> {
     const plate = request.rawPlate;
     if (!isValidPlate(plate)) {
-      return { allowed: false, plate, reason: ExitRefusalReason.INVALID_PLATE, needsAttention: true };
+      return ExitDecision.refuse(plate, ExitRefusalReason.INVALID_PLATE);
     }
     const session = await this.sessions.findOpenByPlate(plate);
     if (!session) {
-      return { allowed: false, plate, reason: ExitRefusalReason.NO_OPEN_SESSION, needsAttention: true };
+      return ExitDecision.refuse(plate, ExitRefusalReason.NO_OPEN_SESSION);
     }
     await this.sessions.close(session.id, request.at);
     await this.occupancy.release(session.zoneId);
@@ -30,6 +30,6 @@ export class ExitAuthorizationService {
       gateId: request.gateId,
       at: request.at.toISOString(),
     });
-    return { allowed: true, plate, sessionId: session.id, zoneId: session.zoneId, freeSpotsLeft, needsAttention: false };
+    return ExitDecision.allow(plate, session.id, session.zoneId, freeSpotsLeft);
   }
 }
