@@ -1,6 +1,6 @@
 import { ExitDecision, ExitRefusalReason } from './domain/exit-decision';
 import type { ExitRequest } from './domain/exit-request';
-import { isValidPlate } from './domain/plate';
+import { isValidPlate, normalizePlate } from './domain/plate';
 import type { EventPublisher, SessionRepository, ZoneOccupancy } from './domain/ports';
 
 export class ExitAuthorizationService {
@@ -11,7 +11,7 @@ export class ExitAuthorizationService {
   ) {}
 
   async authorizeExit(request: ExitRequest): Promise<ExitDecision> {
-    const plate = request.rawPlate;
+    const plate = normalizePlate(request.rawPlate);
     if (!isValidPlate(plate)) {
       return ExitDecision.refuse(plate, ExitRefusalReason.INVALID_PLATE);
     }
