@@ -19,6 +19,9 @@ export class ExitAuthorizationService {
     if (!session) {
       return ExitDecision.refuse(plate, ExitRefusalReason.NO_OPEN_SESSION);
     }
+    if (request.at < session.enteredAt) {
+      return ExitDecision.refuse(plate, ExitRefusalReason.EXIT_BEFORE_ENTRY);
+    }
     await this.sessions.close(session.id, request.at);
     await this.occupancy.release(session.zoneId);
     const freeSpotsLeft = await this.occupancy.getFreeSpots(session.zoneId);
