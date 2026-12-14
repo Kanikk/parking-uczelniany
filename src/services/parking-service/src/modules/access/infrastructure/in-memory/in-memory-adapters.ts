@@ -58,6 +58,7 @@ export class InMemorySessionRepository implements SessionRepository {
     return session;
   }
 
+  /** Ustawia czas wyjazdu w sesji z listy; rzuca błąd, gdy sesji nie ma. */
   async close(sessionId: string, exitedAt: Date): Promise<ParkingSession> {
     const session = this.sessions.find((s) => s.id === sessionId);
     if (!session) {
@@ -94,6 +95,7 @@ export class InMemoryZoneOccupancy implements ZoneOccupancy {
     return true;
   }
 
+  /** Zwiększa licznik strefy o 1. */
   async release(zoneId: string): Promise<void> {
     this.free.set(zoneId, (this.free.get(zoneId) ?? 0) + 1);
   }
