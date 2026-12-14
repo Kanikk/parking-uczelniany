@@ -59,6 +59,8 @@ export interface SessionRepository {
    * @returns zapisana sesja z nadanym identyfikatorem
    */
   open(session: NewSession): Promise<ParkingSession>;
+
+  close(sessionId: string, exitedAt: Date): Promise<ParkingSession>;
 }
 
 /** Licznik wolnych miejsc w strefach. */

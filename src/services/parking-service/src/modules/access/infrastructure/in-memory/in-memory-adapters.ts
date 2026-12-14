@@ -57,6 +57,15 @@ export class InMemorySessionRepository implements SessionRepository {
     this.sessions.push(session);
     return session;
   }
+
+  async close(sessionId: string, exitedAt: Date): Promise<ParkingSession> {
+    const session = this.sessions.find((s) => s.id === sessionId);
+    if (!session) {
+      throw new Error(`Nie znaleziono sesji ${sessionId}`);
+    }
+    session.exitedAt = exitedAt;
+    return session;
+  }
 }
 
 /** Licznik wolnych miejsc trzymany w pamięci. */

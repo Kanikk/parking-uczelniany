@@ -15,6 +15,7 @@ export class ExitAuthorizationService {
     if (!session) {
       return { allowed: false, plate, reason: ExitRefusalReason.NO_OPEN_SESSION, needsAttention: true };
     }
-    throw new Error('Nie zaimplementowano');
+    await this.sessions.close(session.id, request.at);
+    return { allowed: true, plate, sessionId: session.id, zoneId: session.zoneId, needsAttention: false };
   }
 }
