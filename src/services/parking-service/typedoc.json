@@ -1,0 +1,16 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "src/modules/access/index.ts",
+    "src/modules/access/infrastructure/in-memory/in-memory-adapters.ts"
+  ],
+  "out": "../../../docs/api/parking-service",
+  "plugin": ["typedoc-plugin-markdown"],
+  "name": "parking-service",
+  "readme": "none",
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "disableSources": true,
+  "validation": { "notDocumented": true, "invalidLink": true, "notExported": true },
+  "treatWarningsAsErrors": true
+}

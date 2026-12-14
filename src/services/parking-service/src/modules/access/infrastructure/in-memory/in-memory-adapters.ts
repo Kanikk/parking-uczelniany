@@ -1,3 +1,9 @@
+/**
+ * Implementacje portów w pamięci. Służą do testów i demo: zachowują się jak
+ * prawdziwe repozytoria, ale trzymają dane w tablicach, więc nie wymagają bazy danych.
+ *
+ * @module in-memory
+ */
 import { randomUUID } from 'node:crypto';
 import type { GuestPass, ParkingSession, Permit } from '../../domain/model';
 import type {
@@ -9,11 +15,6 @@ import type {
   SessionRepository,
   ZoneOccupancy,
 } from '../../domain/ports';
-
-/*
- * Implementacje portów w pamięci. Służą do testów i demo: zachowują się jak
- * prawdziwe repozytoria, ale trzymają dane w tablicach, więc nie wymagają bazy danych.
- */
 
 /** Repozytorium uprawnień trzymane w pamięci. */
 export class InMemoryPermitRepository implements PermitRepository {

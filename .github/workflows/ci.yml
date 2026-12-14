@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   parking-service:
-    name: parking-service (typecheck, testy)
+    name: parking-service (typecheck, testy, dokumentacja)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -41,3 +41,12 @@ jobs:
 
       - name: Testy z pokryciem
         run: pnpm run test:coverage
+
+      - name: Dokumentacja API aktualna
+        run: |
+          pnpm run docs:api
+          if [ -n "$(git status --porcelain -- ../../../docs/api)" ]; then
+            git status --short -- ../../../docs/api
+            echo "Dokumentacja API jest nieaktualna: uruchom 'pnpm docs:api' i dodaj zmiany w docs/api do commita."
+            exit 1
+          fi

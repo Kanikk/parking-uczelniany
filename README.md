@@ -22,6 +22,8 @@ System do zarządzania parkingiem uczelni: rejestracja pojazdów i uprawnienia d
 | [docs/architektura.md](docs/architektura.md) | Diagram kontenerów C4 (mikroserwisy) |
 | [docs/stos-technologiczny.md](docs/stos-technologiczny.md) | Stos technologiczny z uzasadnieniem |
 | [docs/wzorzec-projektowy.md](docs/wzorzec-projektowy.md) | Wzorzec Chain of Responsibility w autoryzacji wjazdu, diagram klas UML, implementacja i demo |
+| [docs/testy.md](docs/testy.md) | Strategia testów, TDD, test funkcjonalny UC-06, pokrycie kodu |
+| [docs/api/](docs/api/README.md) | Dokumentacja API wygenerowana z komentarzy w kodzie |
 
 ## Zasady pracy
 

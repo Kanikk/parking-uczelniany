@@ -1,3 +1,9 @@
+/**
+ * Moduł `access` serwisu parking-service: autoryzacja wjazdu (łańcuch ogniw, etap 2)
+ * i wyjazdu (etap 3), model domeny oraz porty do repozytoriów i publikacji zdarzeń.
+ *
+ * @module access
+ */
 export * from './domain/model';
 export * from './domain/plate';
 export * from './domain/entry-request';
