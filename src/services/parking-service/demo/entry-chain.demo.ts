@@ -1,10 +1,11 @@
 /*
- * Demo łańcucha autoryzacji wjazdu
+ * Demo autoryzacji wjazdu (łańcuch) i wyjazdu
  * Uruchomienie: pnpm install && pnpm demo
  */
 import {
   EntryAuthorizationService,
   EntryChainFactory,
+  ExitAuthorizationService,
   type EntryDecision,
 } from '../src/modules/access';
 import {
@@ -33,6 +34,7 @@ const events = new InMemoryEventPublisher();
 
 const chain = EntryChainFactory.build({ permits, guestPasses, sessions, occupancy });
 const service = new EntryAuthorizationService(chain, sessions, occupancy, events);
+const exitService = new ExitAuthorizationService(sessions, occupancy, events);
 
 const scenarios: Array<[opis: string, tablica: string]> = [
   ['Kierowca z aktywnym uprawnieniem, numer wpisany ze spacją', 'sb 12345'],
@@ -64,7 +66,23 @@ async function main(): Promise<void> {
     console.log(`${opis}\n  odczyt "${tablica}" -> ${decision.plate}\n  ${describe(decision)}\n`);
   }
 
-  console.log(`Otwarte sesje postoju: ${sessions.sessions.length}`);
+  console.log('Autoryzacja wyjazdu');
+  const LATER = new Date(2026, 11, 3, 16, 30);
+  const exits: Array<[opis: string, tablica: string]> = [
+    ['Kierowca wyjeżdża po pracy', 'SB12345'],
+    ['Ten sam pojazd drugi raz przy bramie wyjazdowej', 'SB12345'],
+    ['Pojazd, który nie wjechał przez system', 'BBI0000'],
+  ];
+  for (const [opis, tablica] of exits) {
+    const decision = await exitService.authorizeExit({ rawPlate: tablica, gateId: 'BRAMA-WYJAZD', at: LATER });
+    const result = decision.allowed
+      ? `SZLABAN PODNIESIONY  strefa ${decision.zoneId}, wolne miejsca: ${decision.freeSpotsLeft}`
+      : `ODMOWA               ${decision.message}  -> zgłoszenie do ochrony`;
+    console.log(`${opis}\n  odczyt "${tablica}" -> ${decision.plate}\n  ${result}\n`);
+  }
+
+  const open = sessions.sessions.filter((s) => !s.exitedAt).length;
+  console.log(`Sesje postoju: ${sessions.sessions.length}, w tym otwarte: ${open}`);
   console.log(`Opublikowane zdarzenia: ${events.published.map((e) => `${e.type}(${e.plate})`).join(', ')}`);
 }
 
