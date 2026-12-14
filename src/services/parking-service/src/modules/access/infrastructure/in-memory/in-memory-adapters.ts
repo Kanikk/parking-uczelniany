@@ -4,9 +4,9 @@ import type {
   EventPublisher,
   GuestPassRepository,
   NewSession,
+  ParkingEvent,
   PermitRepository,
   SessionRepository,
-  VehicleEnteredEvent,
   ZoneOccupancy,
 } from '../../domain/ports';
 
@@ -57,6 +57,16 @@ export class InMemorySessionRepository implements SessionRepository {
     this.sessions.push(session);
     return session;
   }
+
+  /** Ustawia czas wyjazdu w sesji z listy; rzuca błąd, gdy sesji nie ma. */
+  async close(sessionId: string, exitedAt: Date): Promise<ParkingSession> {
+    const session = this.sessions.find((s) => s.id === sessionId);
+    if (!session) {
+      throw new Error(`Nie znaleziono sesji ${sessionId}`);
+    }
+    session.exitedAt = exitedAt;
+    return session;
+  }
 }
 
 /** Licznik wolnych miejsc trzymany w pamięci. */
@@ -84,15 +94,20 @@ export class InMemoryZoneOccupancy implements ZoneOccupancy {
     this.free.set(zoneId, free - 1);
     return true;
   }
+
+  /** Zwiększa licznik strefy o 1. */
+  async release(zoneId: string): Promise<void> {
+    this.free.set(zoneId, (this.free.get(zoneId) ?? 0) + 1);
+  }
 }
 
 /** Publikator zdarzeń, który zapamiętuje zdarzenia zamiast je wysyłać. */
 export class InMemoryEventPublisher implements EventPublisher {
   /** Opublikowane zdarzenia w kolejności publikacji. */
-  readonly published: VehicleEnteredEvent[] = [];
+  readonly published: ParkingEvent[] = [];
 
   /** Dopisuje zdarzenie do listy `published`. */
-  async publish(event: VehicleEnteredEvent): Promise<void> {
+  async publish(event: ParkingEvent): Promise<void> {
     this.published.push(event);
   }
 }

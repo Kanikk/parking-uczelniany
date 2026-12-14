@@ -12,3 +12,6 @@ export * from './chain/handlers/guest-pass.handler';
 export * from './chain/handlers/access-required.handler';
 export * from './chain/handlers/free-spots.handler';
 export * from './entry-authorization.service';
+export * from './domain/exit-request';
+export * from './domain/exit-decision';
+export * from './exit-authorization.service';
