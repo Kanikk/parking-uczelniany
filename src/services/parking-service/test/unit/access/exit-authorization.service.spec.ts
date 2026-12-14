@@ -134,4 +134,20 @@ describe('ExitAuthorizationService', () => {
     expect(decision.plate).toBe('SB12345');
     expect(decision.sessionId).toBe(session.id);
   });
+
+  it('drugi wyjazd tego samego pojazdu kończy się odmową, a miejsce jest zwolnione tylko raz (przypadek brzegowy)', async () => {
+    // Arrange
+    const { service, sessions, occupancy, events } = setup();
+    await openSession(sessions);
+    await service.authorizeExit(exitRequest());
+
+    // Act
+    const second = await service.authorizeExit(exitRequest());
+
+    // Assert
+    expect(second.allowed).toBe(false);
+    expect(second.reason).toBe(ExitRefusalReason.NO_OPEN_SESSION);
+    expect(await occupancy.getFreeSpots('A')).toBe(1);
+    expect(events.published).toHaveLength(1);
+  });
 });
