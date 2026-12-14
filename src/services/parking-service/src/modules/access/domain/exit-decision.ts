@@ -9,5 +9,6 @@ export interface ExitDecision {
   reason?: ExitRefusalReason;
   sessionId?: string;
   zoneId?: string;
+  freeSpotsLeft?: number;
   needsAttention: boolean;
 }

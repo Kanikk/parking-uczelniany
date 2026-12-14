@@ -93,6 +93,10 @@ export class InMemoryZoneOccupancy implements ZoneOccupancy {
     this.free.set(zoneId, free - 1);
     return true;
   }
+
+  async release(zoneId: string): Promise<void> {
+    this.free.set(zoneId, (this.free.get(zoneId) ?? 0) + 1);
+  }
 }
 
 /** Publikator zdarzeń, który zapamiętuje zdarzenia zamiast je wysyłać. */
