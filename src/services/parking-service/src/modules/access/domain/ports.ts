@@ -108,6 +108,17 @@ export interface VehicleEnteredEvent {
   at: string;
 }
 
+export interface VehicleExitedEvent {
+  type: 'vehicle.exited';
+  sessionId: string;
+  plate: string;
+  zoneId: string;
+  gateId: string;
+  at: string;
+}
+
+export type ParkingEvent = VehicleEnteredEvent | VehicleExitedEvent;
+
 /** Publikacja zdarzeń domenowych do innych serwisów. */
 export interface EventPublisher {
   /**
@@ -115,5 +126,5 @@ export interface EventPublisher {
    *
    * @param event - zdarzenie do opublikowania
    */
-  publish(event: VehicleEnteredEvent): Promise<void>;
+  publish(event: ParkingEvent): Promise<void>;
 }

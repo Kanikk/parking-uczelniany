@@ -4,9 +4,9 @@ import type {
   EventPublisher,
   GuestPassRepository,
   NewSession,
+  ParkingEvent,
   PermitRepository,
   SessionRepository,
-  VehicleEnteredEvent,
   ZoneOccupancy,
 } from '../../domain/ports';
 
@@ -102,10 +102,10 @@ export class InMemoryZoneOccupancy implements ZoneOccupancy {
 /** Publikator zdarzeń, który zapamiętuje zdarzenia zamiast je wysyłać. */
 export class InMemoryEventPublisher implements EventPublisher {
   /** Opublikowane zdarzenia w kolejności publikacji. */
-  readonly published: VehicleEnteredEvent[] = [];
+  readonly published: ParkingEvent[] = [];
 
   /** Dopisuje zdarzenie do listy `published`. */
-  async publish(event: VehicleEnteredEvent): Promise<void> {
+  async publish(event: ParkingEvent): Promise<void> {
     this.published.push(event);
   }
 }
