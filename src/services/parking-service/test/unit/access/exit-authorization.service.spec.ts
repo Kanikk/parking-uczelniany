@@ -102,4 +102,22 @@ describe('ExitAuthorizationService', () => {
       },
     ]);
   });
+
+  it('odmawia wyjazdu z czasem wcześniejszym niż wjazd i niczego nie zmienia (sytuacja błędna)', async () => {
+    // Arrange
+    const { service, sessions, occupancy, events } = setup();
+    await openSession(sessions, new Date(2026, 11, 3, 9, 0));
+    const exitTime = new Date(2026, 11, 3, 8, 59);
+
+    // Act
+    const decision = await service.authorizeExit(exitRequest({ at: exitTime }));
+
+    // Assert
+    expect(decision.allowed).toBe(false);
+    expect(decision.reason).toBe(ExitRefusalReason.EXIT_BEFORE_ENTRY);
+    expect(decision.needsAttention).toBe(true);
+    expect(await sessions.findOpenByPlate('SB12345')).not.toBeNull();
+    expect(await occupancy.getFreeSpots('A')).toBe(0);
+    expect(events.published).toHaveLength(0);
+  });
 });
