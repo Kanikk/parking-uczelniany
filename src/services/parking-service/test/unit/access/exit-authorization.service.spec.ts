@@ -120,4 +120,18 @@ describe('ExitAuthorizationService', () => {
     expect(await occupancy.getFreeSpots('A')).toBe(0);
     expect(events.published).toHaveLength(0);
   });
+
+  it('znajduje sesję, gdy numer z bramy ma spacje i małe litery (przypadek brzegowy)', async () => {
+    // Arrange
+    const { service, sessions } = setup();
+    const session = await openSession(sessions);
+
+    // Act
+    const decision = await service.authorizeExit(exitRequest({ rawPlate: ' sb 12345 ' }));
+
+    // Assert
+    expect(decision.allowed).toBe(true);
+    expect(decision.plate).toBe('SB12345');
+    expect(decision.sessionId).toBe(session.id);
+  });
 });
