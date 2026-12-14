@@ -1,5 +1,6 @@
 export enum ExitRefusalReason {
   INVALID_PLATE = 'INVALID_PLATE',
+  NO_OPEN_SESSION = 'NO_OPEN_SESSION',
 }
 
 export interface ExitDecision {
