@@ -7,5 +7,7 @@ export interface ExitDecision {
   allowed: boolean;
   plate: string;
   reason?: ExitRefusalReason;
+  sessionId?: string;
+  zoneId?: string;
   needsAttention: boolean;
 }
