@@ -150,4 +150,28 @@ describe('ExitAuthorizationService', () => {
     expect(await occupancy.getFreeSpots('A')).toBe(1);
     expect(events.published).toHaveLength(1);
   });
+
+  it('pozwala wyjechać w tej samej chwili, w której pojazd wjechał (przypadek brzegowy)', async () => {
+    // Arrange
+    const { service, sessions } = setup();
+    await openSession(sessions, NOW);
+
+    // Act
+    const decision = await service.authorizeExit(exitRequest({ at: NOW }));
+
+    // Assert
+    expect(decision.allowed).toBe(true);
+    expect(decision.message).toBe('Wyjazd dozwolony');
+  });
+
+  it('przy odmowie podaje komunikat dla urządzenia przy bramie', async () => {
+    // Arrange
+    const { service } = setup();
+
+    // Act
+    const decision = await service.authorizeExit(exitRequest({ rawPlate: 'SB12345' }));
+
+    // Assert
+    expect(decision.message).toBe('Brak otwartej sesji postoju');
+  });
 });
