@@ -22,7 +22,7 @@ function setup() {
   const sessions = new InMemorySessionRepository();
   const occupancy = new InMemoryZoneOccupancy({ A: 0 });
   const events = new InMemoryEventPublisher();
-  const service = new ExitAuthorizationService(sessions, occupancy);
+  const service = new ExitAuthorizationService(sessions, occupancy, events);
   return { service, sessions, occupancy, events };
 }
 
@@ -80,5 +80,26 @@ describe('ExitAuthorizationService', () => {
     // Assert
     expect(await occupancy.getFreeSpots('A')).toBe(1);
     expect(decision.freeSpotsLeft).toBe(1);
+  });
+
+  it('po wyjeździe publikuje zdarzenie vehicle.exited z danymi sesji', async () => {
+    // Arrange
+    const { service, sessions, events } = setup();
+    const session = await openSession(sessions);
+
+    // Act
+    await service.authorizeExit(exitRequest({ gateId: 'BRAMA-WYJAZD', at: NOW }));
+
+    // Assert
+    expect(events.published).toEqual([
+      {
+        type: 'vehicle.exited',
+        sessionId: session.id,
+        plate: 'SB12345',
+        zoneId: 'A',
+        gateId: 'BRAMA-WYJAZD',
+        at: NOW.toISOString(),
+      },
+    ]);
   });
 });
