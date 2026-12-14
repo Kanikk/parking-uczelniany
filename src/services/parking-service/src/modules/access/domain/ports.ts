@@ -82,6 +82,8 @@ export interface ZoneOccupancy {
    * @returns `true`, jeśli miejsce zostało zajęte; `false`, jeśli nie było wolnych miejsc
    */
   tryOccupy(zoneId: string): Promise<boolean>;
+
+  release(zoneId: string): Promise<void>;
 }
 
 /**
