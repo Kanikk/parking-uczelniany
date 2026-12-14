@@ -7,6 +7,11 @@ import {
 } from '../../../src/modules/access/infrastructure/in-memory/in-memory-adapters';
 import { NOW } from '../../support/fixtures';
 
+/** Otwiera w repozytorium sesję SB12345 w strefie A. */
+async function openSession(sessions: InMemorySessionRepository, enteredAt: Date = new Date(2026, 11, 3, 6, 15)) {
+  return sessions.open({ plate: 'SB12345', zoneId: 'A', accessType: 'PERMIT', gateId: 'BRAMA-1', enteredAt });
+}
+
 /** Żądanie wyjazdu z wartościami domyślnymi. */
 function exitRequest(overrides: Partial<ExitRequest> = {}): ExitRequest {
   return { rawPlate: 'SB12345', gateId: 'BRAMA-WYJAZD', at: NOW, ...overrides };
@@ -46,5 +51,21 @@ describe('ExitAuthorizationService', () => {
     expect(decision.allowed).toBe(false);
     expect(decision.reason).toBe(ExitRefusalReason.NO_OPEN_SESSION);
     expect(decision.needsAttention).toBe(true);
+  });
+
+  it('pozwala wyjechać pojazdowi z otwartą sesją i zamyka sesję z czasem wyjazdu', async () => {
+    // Arrange
+    const { service, sessions } = setup();
+    const session = await openSession(sessions);
+
+    // Act
+    const decision = await service.authorizeExit(exitRequest({ rawPlate: 'SB12345', at: NOW }));
+
+    // Assert
+    expect(decision.allowed).toBe(true);
+    expect(decision.needsAttention).toBe(false);
+    expect(decision.sessionId).toBe(session.id);
+    expect(sessions.sessions[0]?.exitedAt).toEqual(NOW);
+    expect(await sessions.findOpenByPlate('SB12345')).toBeNull();
   });
 });
