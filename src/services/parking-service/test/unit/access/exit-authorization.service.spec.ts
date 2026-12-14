@@ -22,7 +22,7 @@ function setup() {
   const sessions = new InMemorySessionRepository();
   const occupancy = new InMemoryZoneOccupancy({ A: 0 });
   const events = new InMemoryEventPublisher();
-  const service = new ExitAuthorizationService(sessions);
+  const service = new ExitAuthorizationService(sessions, occupancy);
   return { service, sessions, occupancy, events };
 }
 
@@ -67,5 +67,18 @@ describe('ExitAuthorizationService', () => {
     expect(decision.sessionId).toBe(session.id);
     expect(sessions.sessions[0]?.exitedAt).toEqual(NOW);
     expect(await sessions.findOpenByPlate('SB12345')).toBeNull();
+  });
+
+  it('po wyjeździe zwalnia miejsce w strefie i zwraca nową liczbę wolnych miejsc', async () => {
+    // Arrange
+    const { service, sessions, occupancy } = setup();
+    await openSession(sessions);
+
+    // Act
+    const decision = await service.authorizeExit(exitRequest());
+
+    // Assert
+    expect(await occupancy.getFreeSpots('A')).toBe(1);
+    expect(decision.freeSpotsLeft).toBe(1);
   });
 });
