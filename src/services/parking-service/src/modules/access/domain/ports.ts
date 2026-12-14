@@ -60,6 +60,15 @@ export interface SessionRepository {
    */
   open(session: NewSession): Promise<ParkingSession>;
 
+  /**
+   * Zamyka sesję postoju, ustawiając czas wyjazdu.
+   *
+   * @param sessionId - identyfikator otwartej sesji
+   * @param exitedAt - chwila wyjazdu
+   * @returns zamknięta sesja
+   * @throws Error - gdy sesja o podanym identyfikatorze nie istnieje
+   * @see US-06
+   */
   close(sessionId: string, exitedAt: Date): Promise<ParkingSession>;
 }
 
@@ -83,6 +92,12 @@ export interface ZoneOccupancy {
    */
   tryOccupy(zoneId: string): Promise<boolean>;
 
+  /**
+   * Zwalnia jedno miejsce w strefie (zwiększa liczbę wolnych miejsc o 1).
+   *
+   * @param zoneId - identyfikator strefy
+   * @see US-06
+   */
   release(zoneId: string): Promise<void>;
 }
 
@@ -108,15 +123,27 @@ export interface VehicleEnteredEvent {
   at: string;
 }
 
+/**
+ * Zdarzenie publikowane po wyjeździe pojazdu z parkingu.
+ *
+ * @see docs/architektura.md, sekcja 3
+ */
 export interface VehicleExitedEvent {
+  /** Typ zdarzenia. */
   type: 'vehicle.exited';
+  /** Identyfikator zamkniętej sesji postoju. */
   sessionId: string;
+  /** Numer rejestracyjny pojazdu. */
   plate: string;
+  /** Strefa, w której zwolniono miejsce. */
   zoneId: string;
+  /** Brama wyjazdowa. */
   gateId: string;
+  /** Chwila wyjazdu w formacie ISO 8601. */
   at: string;
 }
 
+/** Wszystkie zdarzenia publikowane przez moduł access. */
 export type ParkingEvent = VehicleEnteredEvent | VehicleExitedEvent;
 
 /** Publikacja zdarzeń domenowych do innych serwisów. */
